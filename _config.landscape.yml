@@ -1,0 +1,9 @@
+# landscape 主题配置覆盖（只写要改的项，其余用主题默认值）
+# 菜单中文项见 scripts/menu-zh.js
+
+# 没装 RSS 生成插件，关掉图标避免 404
+rss: false
+
+# 站点根目录没有 favicon.png，先关掉避免 404。
+# 以后把图标放到 source/favicon.png，再改成 favicon: /favicon.png
+favicon: false
