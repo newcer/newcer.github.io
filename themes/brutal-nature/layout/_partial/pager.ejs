@@ -1,0 +1,7 @@
+<% if (page.total && page.total > 1) { %>
+<nav class="pager">
+  <% if (page.prev) { %><a class="btn" href="<%- url_for(page.prev_link) %>">← 上一页</a><% } %>
+  <span class="pager-num"><%= page.current %> / <%= page.total %></span>
+  <% if (page.next) { %><a class="btn" href="<%- url_for(page.next_link) %>">下一页 →</a><% } %>
+</nav>
+<% } %>

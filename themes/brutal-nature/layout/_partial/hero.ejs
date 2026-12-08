@@ -1,0 +1,42 @@
+<%
+  var ht = (theme.hero && theme.hero.title) || '';
+  var hw = (theme.hero && theme.hero.highlight) || '';
+  var heroTitle = hw && ht.indexOf(hw) >= 0 ? ht.split(hw).join('<em>' + hw + '</em>') : ht;
+  var latest = site.posts.sort('date', -1).first();
+  var primary = (theme.hero && theme.hero.primary) || {};
+  var secondary = (theme.hero && theme.hero.secondary) || {};
+  var primaryPath = primary.path || (latest ? latest.path : '/archives/');
+%>
+<section class="hero">
+  <div>
+    <h1><%- heroTitle %></h1>
+    <% if (theme.hero && theme.hero.text) { %><p><%= theme.hero.text %></p><% } %>
+    <div class="actions">
+      <% if (primary.name) { %><a class="btn solid" href="<%- url_for(primaryPath) %>"><%= primary.name %></a><% } %>
+      <% if (secondary.name) { %><a class="btn" href="<%- url_for(secondary.path || '/archives/') %>"><%= secondary.name %></a><% } %>
+    </div>
+  </div>
+  <div class="scene-frame box">
+    <span class="tape"></span>
+    <svg class="scene" viewBox="0 0 480 300" role="img" aria-label="手绘的山、太阳和树">
+      <g filter="url(#wobble)" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="372" cy="64" r="26" fill="var(--clay)"/>
+        <path d="M372 20v-12M372 120v-12M328 64h-12M428 64h-12M341 33l-9-9M412 104l9 9M412 33l9-9M341 104l-9 9"/>
+        <path d="M54 66c0-11 13-15 20-7 6-11 24-9 24 4 11 0 13 13 2 15H56c-9-2-9-12-2-12z" fill="var(--paper)"/>
+        <path d="M148 48c0-9 11-12 17-6 5-9 20-7 20 3 9 0 11 11 2 13h-37c-8-2-8-10-2-10z" fill="var(--paper)"/>
+        <path d="M0 206 L88 122 L146 178 L214 104 L296 196 L356 148 L480 222 V300 H0 Z" fill="var(--moss)" opacity="0.3"/>
+        <path d="M0 206 L88 122 L146 178 L214 104 L296 196 L356 148 L480 222"/>
+        <path d="M0 246 C84 208 168 240 246 232 C326 224 404 244 480 234 V300 H0 Z" fill="var(--moss)"/>
+        <path d="M84 250 V226"/>
+        <path d="M84 200 l-22 28 h44 z" fill="var(--moss)"/>
+        <path d="M84 178 l-16 24 h32 z" fill="var(--moss)"/>
+        <path d="M130 254 V238"/>
+        <path d="M130 218 l-16 20 h32 z" fill="var(--moss)"/>
+        <path d="M398 244 V226"/>
+        <path d="M398 202 l-20 26 h40 z" fill="var(--moss)"/>
+        <path d="M398 182 l-14 22 h28 z" fill="var(--moss)"/>
+        <path d="M250 74 c6-8 14-8 18 0 c4-8 12-8 18 0"/>
+      </g>
+    </svg>
+  </div>
+</section>

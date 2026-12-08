@@ -1,0 +1,23 @@
+<div class="section-label">文章</div>
+<section class="postpage">
+  <div class="postgrid">
+    <article class="box article">
+      <h2><%= page.title %></h2>
+      <div class="meta">
+        <span><%= config.author %></span>
+        <span><%= date(page.date, 'YYYY-MM-DD') %></span>
+        <% if (page.updated && !page.updated.isSame(page.date, 'day')) { %>
+          <span>更新于 <%= date(page.updated, 'YYYY-MM-DD') %></span>
+        <% } %>
+        <% (page.tags || []).forEach(function (t) { %>
+          <a class="tag" href="<%- url_for(t.path) %>"><%= t.name %></a>
+        <% }) %>
+      </div>
+      <div class="content"><%- page.content %></div>
+      <% if (theme.license) { %>
+        <div class="license"><%= theme.license %></div>
+      <% } %>
+    </article>
+    <%- partial('_partial/toc') %>
+  </div>
+</section>

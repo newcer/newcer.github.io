@@ -1,0 +1,39 @@
+# 新粗野主义 × 手绘自然风 —— 主题配置
+# 改完执行：npx hexo clean && npx hexo generate
+
+# 导航（按顺序显示；path 留空则不显示该项）
+nav:
+  - name: 首页
+    path: /
+  - name: 归档
+    path: /archives/
+  - name: 标签
+    path: /tags/
+  - name: 关于
+    path: /about/
+
+# 首页 hero
+hero:
+  title: 把想法写在纸上
+  # 标题里要高亮的字，会套上陶土色底；留空则不高亮
+  highlight: 纸
+  text: 记录技术、随笔和日常。
+  primary:
+    name: 读最新一篇
+    # 留空则自动指向最新一篇
+    path: ''
+  secondary:
+    name: 浏览归档
+    path: /archives/
+
+# 侧栏资料卡
+profile:
+  level: Lv1
+
+# 页脚
+footer:
+  since: 2026
+
+# 文章底部的版权声明。默认留空不显示；需要时填一句，例如：
+# license: '版权声明：本文章采用 CC BY-NC-SA 4.0 进行许可。'
+license: ''

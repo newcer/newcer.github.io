@@ -1,0 +1,21 @@
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="<%- url_for('/') %>">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><g filter="url(#wobble)" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 34 C12 22 22 12 34 6"/><path d="M14 24 c-6-2-8-9-5-14 c7 1 10 7 5 14z" fill="var(--moss)"/><path d="M26 16 c-5-1-7-7-4-11 c6 1 8 6 4 11z" fill="var(--moss)"/></g></svg>
+      <%= config.title %>
+    </a>
+    <nav class="links">
+      <% (theme.nav || []).forEach(function (item) {
+           if (!item.path) return;
+           var active = item.path === '/' ? is_home() : is_current(item.path);
+      %>
+        <a class="btn<%= active ? ' on' : '' %>" href="<%- url_for(item.path) %>"><%= item.name %></a>
+      <% }) %>
+      <button class="btn" id="toggle" type="button" aria-label="切换深浅色">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g filter="url(#wobble)" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="5" fill="var(--clay)"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><g filter="url(#wobble)" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="var(--moss)"/></g></svg>
+        <span id="toggle-label">深色</span>
+      </button>
+    </nav>
+  </div>
+</header>

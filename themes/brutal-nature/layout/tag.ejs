@@ -1,0 +1,14 @@
+<% page.title = '标签：' + page.tag; %>
+<div class="section-label">标签：<%= page.tag %></div>
+<section class="main">
+  <div class="posts">
+    <% page.posts.sort('date', -1).forEach(function (post) { %>
+      <%- partial('_partial/post-card', {post: post}) %>
+    <% }) %>
+    <% if (!page.posts.length) { %>
+      <div class="box card empty">这个标签下还没有文章。</div>
+    <% } %>
+  </div>
+  <%- partial('_partial/sidebar') %>
+</section>
+<%- partial('_partial/pager') %>

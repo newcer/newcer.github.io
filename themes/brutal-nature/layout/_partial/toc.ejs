@@ -1,0 +1,14 @@
+<% var tocItems = toc_of(page.content); %>
+<% if (tocItems.length) { %>
+<aside class="box card toc">
+  <h4>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><g filter="url(#wobble)" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></g></svg>
+    目录
+  </h4>
+  <ol>
+    <% tocItems.forEach(function (item) { %>
+      <li class="lv<%= item.level %>"><a href="#<%= item.id %>"><%= item.text %></a></li>
+    <% }) %>
+  </ol>
+</aside>
+<% } %>

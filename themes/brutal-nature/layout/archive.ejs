@@ -1,0 +1,30 @@
+<% page.title = '归档'; %>
+<%
+  var year = null;
+  var rows = [];
+  page.posts.sort('date', -1).forEach(function (post) {
+    var y = date(post.date, 'YYYY');
+    if (y !== year) { year = y; rows.push({ year: y }); }
+    rows.push({ post: post });
+  });
+%>
+<div class="section-label">归档</div>
+<section class="main">
+  <div class="posts archive">
+    <% rows.forEach(function (row) { %>
+      <% if (row.year) { %>
+        <div class="archive-year"><%= row.year %></div>
+      <% } else { %>
+        <a class="box lift archive-item" href="<%- url_for(row.post.path) %>">
+          <time datetime="<%= date_xml(row.post.date) %>"><%= date(row.post.date, 'YYYY-MM-DD') %></time>
+          <span><%= row.post.title %></span>
+        </a>
+      <% } %>
+    <% }) %>
+    <% if (!page.posts.length) { %>
+      <div class="box card empty">还没有文章。</div>
+    <% } %>
+  </div>
+  <%- partial('_partial/sidebar') %>
+</section>
+<%- partial('_partial/pager') %>

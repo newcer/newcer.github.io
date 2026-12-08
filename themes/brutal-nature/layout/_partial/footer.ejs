@@ -1,0 +1,17 @@
+<%
+  var since = (theme.footer && theme.footer.since) || new Date().getFullYear();
+  var now = new Date().getFullYear();
+  var years = now > since ? since + '–' + now : String(since);
+%>
+<footer class="foot">
+  <svg class="grass" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true">
+    <g filter="url(#wobble)" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round">
+      <path d="M0 32 C100 24 200 36 300 30 C400 24 500 36 600 30 C700 24 800 36 900 30 C1000 24 1100 36 1200 30"/>
+      <path d="M120 30 l-6-14 M126 30 l3-16 M420 30 l-5-13 M620 30 l4-15 M860 30 l-6-14 M1040 30 l3-15"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <span>© <%= years %> <%= config.author %></span>
+    <span>由 Hexo 驱动 · 主题：新粗野主义 × 手绘自然</span>
+  </div>
+</footer>

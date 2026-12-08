@@ -1,0 +1,14 @@
+<%- partial('_partial/hero') %>
+<div class="section-label" id="list">最新文章</div>
+<section class="main">
+  <div class="posts">
+    <% page.posts.forEach(function (post) { %>
+      <%- partial('_partial/post-card', {post: post}) %>
+    <% }) %>
+    <% if (!page.posts.length) { %>
+      <div class="box card empty">还没有文章。用 <code>npx hexo new "标题"</code> 写第一篇。</div>
+    <% } %>
+  </div>
+  <%- partial('_partial/sidebar') %>
+</section>
+<%- partial('_partial/pager') %>

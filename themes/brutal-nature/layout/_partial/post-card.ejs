@@ -1,0 +1,17 @@
+<% var ex = excerpt_of(post, 120); %>
+<article class="box lift post">
+  <div class="meta">
+    <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+    <% if (post.categories && post.categories.length) { %>
+      <span>·</span><span><%= post.categories.first().name %></span>
+    <% } %>
+  </div>
+  <h3><a href="<%- url_for(post.path) %>"><%= post.title %></a></h3>
+  <% if (ex) { %><p><%= ex %></p><% } %>
+  <div class="foot">
+    <% (post.tags || []).forEach(function (t) { %>
+      <a class="tag" href="<%- url_for(t.path) %>"><%= t.name %></a>
+    <% }) %>
+    <a class="more" href="<%- url_for(post.path) %>">阅读全文 →</a>
+  </div>
+</article>
